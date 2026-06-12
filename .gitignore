@@ -1,0 +1,11 @@
+.env
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+venv/
+data/*.db
+data/vector_memory/
+database/*.db
+logs/*.log
+sounds/output.*
