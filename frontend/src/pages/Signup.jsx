@@ -1,6 +1,7 @@
 import { useState, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 import axios from "axios";
+import { api } from "../api";
 
 import {
   FaUser,
@@ -59,7 +60,7 @@ export default function Signup() {
       }
 
       const response = await axios.post(
-        "http://127.0.0.1:8000/auth/register",
+        api("/auth/register"),
         {
           username,
           display_name: displayName,

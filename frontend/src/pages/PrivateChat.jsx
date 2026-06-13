@@ -1,6 +1,7 @@
 import { useState, useEffect, useRef } from "react";
 import { useParams } from "react-router-dom";
 import axios from "axios";
+import { api, ws } from "../api";
 
 export default function PrivateChat() {
 
@@ -20,7 +21,7 @@ export default function PrivateChat() {
     try {
 
       const response = await axios.get(
-        `http://127.0.0.1:8000/messages/chat/${currentUser.id}/${friendId}`
+        api(`/messages/chat/${currentUser.id}/${friendId}`)
       );
 
       setMessages(
@@ -36,83 +37,53 @@ export default function PrivateChat() {
   };
 
   useEffect(() => {
-  
     loadMessages();
 
-    const ws = new WebSocket(
-      `ws://127.0.0.1:8000/ws/${currentUser.id}`
+    const socket = new WebSocket(
+      ws(`/ws/${currentUser.id}`)
     );
 
-    wsRef.current = ws;
+    wsRef.current = socket;
 
-    ws.onopen = () => {
-
-      console.log(
-        "WebSocket Connected"
-      );
+    socket.onopen = () => {
+      console.log("WebSocket Connected");
       axios.post(
-    "http://127.0.0.1:8000/presence/online",
-    {
-      user_id: currentUser.id
-    }
-  );
-
-  return () => {
-
-    axios.post(
-      "http://127.0.0.1:8000/presence/offline",
-      {
-        user_id: currentUser.id
-      }
-    );
-
-  };
-
-},
-
-    
-
-    ws.onmessage = (event) => {
-
-      const data = JSON.parse(
-        event.data
+        api("/presence/online"),
+        {
+          user_id: currentUser.id,
+        }
       );
+    };
 
-      if (
-        data.type === "message"
-      ) {
+    socket.onmessage = (event) => {
+      const data = JSON.parse(event.data);
 
+      if (data.type === "message") {
         setMessages((prev) => [
           ...prev,
           {
             id: Date.now(),
-            sender_id:
-              data.sender_id,
-            receiver_id:
-              currentUser.id,
-            message:
-              data.message
-          }
+            sender_id: data.sender_id,
+            receiver_id: currentUser.id,
+            message: data.message,
+          },
         ]);
-
       }
-
     };
 
-    ws.onclose = () => {
-
-      console.log(
-        "WebSocket Closed"
+    socket.onclose = () => {
+      console.log("WebSocket Closed");
+      axios.post(
+        api("/presence/offline"),
+        {
+          user_id: currentUser.id,
+        }
       );
-
     };
 
     return () => {
-
-      ws.close();
-
+      socket.close();
     };
-
   }, [friendId]);
 
   const sendMessage = async () => {
@@ -124,7 +95,7 @@ export default function PrivateChat() {
     try {
 
       await axios.post(
-        "http://127.0.0.1:8000/messages/send",
+        api("/messages/send"),
         {
           sender_id:
             currentUser.id,

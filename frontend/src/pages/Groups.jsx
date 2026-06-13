@@ -1,5 +1,6 @@
 import { useState, useEffect } from "react";
 import axios from "axios";
+import { api } from "../api";
 import { useNavigate } from "react-router-dom";
 import {
   FaUsers,
@@ -30,7 +31,7 @@ export default function Groups() {
     try {
 
       const response = await axios.get(
-        `http://127.0.0.1:8000/groups/user/${user.id}`
+        api(`/groups/user/${user.id}`)
       );
 
       setGroups(
@@ -54,7 +55,7 @@ export default function Groups() {
     try {
 
       await axios.post(
-        "http://127.0.0.1:8000/groups/create",
+        api("/groups/create"),
         {
           name: groupName,
           created_by: user.id

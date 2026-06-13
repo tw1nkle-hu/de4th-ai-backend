@@ -173,6 +173,22 @@ class UserStore:
 
         return dict(row)
 
+    def get_user_by_username(
+        self,
+        username: str
+    ):
+
+        row = self.connection.execute(
+            """
+            SELECT *
+            FROM users
+            WHERE username=?
+            """,
+            (username,)
+        ).fetchone()
+
+        return dict(row) if row else None
+
     def update_user(
         self,
         user_id: int,

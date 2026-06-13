@@ -1,5 +1,6 @@
 import { Link } from "react-router-dom";
 import { FaUsers } from "react-icons/fa";
+import { FaUserShield } from "react-icons/fa";
 import {
   FaRobot,
   FaBrain,
@@ -40,6 +41,11 @@ export default function Dashboard() {
       title: "Notifications",
       icon: <FaBell size={28} />,
       path: "/notifications"
+    },
+    {
+      title: "Admin",
+      icon: <FaUserShield size={28} />,
+      path: "/admin"
     },
     {
       title: "Reminders",

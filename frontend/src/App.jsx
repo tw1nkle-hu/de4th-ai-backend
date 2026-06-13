@@ -17,104 +17,35 @@ import Friends from "./pages/Friends";
 import PrivateChat from "./pages/PrivateChat";
 import Groups from "./pages/Groups";
 import GroupChat from "./pages/GroupChat";
+import Admin from "./pages/Admin";
+import VoiceAssistant from "../voice/VoiceAssistant";
 
 function App() {
   return (
     <BrowserRouter>
       <Routes>
-
-  <Route
-    path="/"
-    element={<Welcome />}
-  />
-
-  <Route
-    path="/login"
-    element={<Login />}
-  />
-
-  <Route
-    path="/signup"
-    element={<Signup />}
-  />
-
-  <Route
-    path="/forgot-pin"
-    element={<ForgotPin />}
-  />
-
-  <Route
-    path="/about"
-    element={<About />}
-  />
-
-  <Route
-    path="/credits"
-    element={<Credits />}
-  />
-
-  <Route
-    path="/dashboard"
-    element={<Dashboard />}
-  />
-
-  <Route
-    path="/chat"
-    element={<Chat />}
-  />
-
-  <Route
-    path="/settings"
-    element={<Settings />}
-  />
-
-  <Route
-    path="/devices"
-    element={<Devices />}
-  />
-
-  <Route
-    path="/memory"
-    element={<Memory />}
-  />
-
-  <Route
-    path="/profile"
-    element={<Profile />}
-  />
-
-  <Route
-   path="/friends"
-   element={<Friends />}
-  />
-
-  <Route
-   path="/notifications"
-   element={<Notifications />}
-  />
-
-  <Route
-   path="/private-chat/:friendId"
-   element={<PrivateChat />}
-  />
-  
-  <Route
-   path="/groups"
-   element={<Groups />}
-  />
-
-  <Route
-   path="/group-chat/:groupId"
-   element={<GroupChat />}
-  />
-
-  <Route
-   path="/reminders"
-   element={<Reminders />}
-  />
-
-  </Routes>
-</BrowserRouter>
+        <Route path="/" element={<Welcome />} />
+        <Route path="/admin" element={<Admin />} />
+        <Route path="/login" element={<Login />} />
+        <Route path="/signup" element={<Signup />} />
+        <Route path="/forgot-pin" element={<ForgotPin />} />
+        <Route path="/about" element={<About />} />
+        <Route path="/credits" element={<Credits />} />
+        <Route path="/dashboard" element={<Dashboard />} />
+        <Route path="/chat" element={<Chat />} />
+        <Route path="/settings" element={<Settings />} />
+        <Route path="/devices" element={<Devices />} />
+        <Route path="/memory" element={<Memory />} />
+        <Route path="/profile" element={<Profile />} />
+        <Route path="/friends" element={<Friends />} />
+        <Route path="/notifications" element={<Notifications />} />
+        <Route path="/private-chat/:friendId" element={<PrivateChat />} />
+        <Route path="/groups" element={<Groups />} />
+        <Route path="/group-chat/:groupId" element={<GroupChat />} />
+        <Route path="/reminders" element={<Reminders />} />
+      </Routes>
+      <VoiceAssistant />
+    </BrowserRouter>
   );
 }
 

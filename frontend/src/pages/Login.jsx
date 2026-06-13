@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { FaEye, FaEyeSlash, FaFingerprint } from "react-icons/fa";
 import { useNavigate } from "react-router-dom";
+import { api } from "../api";
 
 export default function Login() {
   const [username, setUsername] = useState("");
@@ -14,7 +15,7 @@ const login = async () => {
   try {
 
     const response = await fetch(
-      "http://127.0.0.1:8000/auth/login",
+      api("/auth/login"),
       {
         method: "POST",
         headers: {

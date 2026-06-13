@@ -67,19 +67,19 @@ returns a safe setup message instead of crashing.
 ## Run
 
 ```powershell
-uvicorn backend.main:app --host 127.0.0.1 --port 8000 --reload
+uvicorn backend.main:app --host de4th-ai.onrender.com --port 8000 --reload
 ```
 
 Compatibility entrypoint:
 
 ```powershell
-uvicorn main:app --host 127.0.0.1 --port 8000 --reload
+uvicorn main:app --host de4th-ai.onrender.com --port 8000 --reload
 ```
 
 Open:
 
-- API: `http://127.0.0.1:8000`
-- Docs: `http://127.0.0.1:8000/docs`
+- API: `https://de4th-ai.onrender.com`
+- Docs: `https://de4th-ai.onrender.com/docs`
 
 ## API Endpoints
 

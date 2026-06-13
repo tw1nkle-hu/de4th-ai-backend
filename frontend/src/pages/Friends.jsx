@@ -1,5 +1,6 @@
 import { useState, useEffect } from "react";
 import axios from "axios";
+import { api } from "../api";
 import { useNavigate } from "react-router-dom";
 import {
   FaUserFriends,
@@ -32,7 +33,7 @@ export default function Friends() {
     try {
 
       const response = await axios.get(
-        `http://127.0.0.1:8000/friends/requests/${user.id}`
+        api(`/friends/requests/${user.id}`)
       );
 
       setRequests(
@@ -49,7 +50,7 @@ export default function Friends() {
   const loadStatus = async (id) => {
 
   const response = await axios.get(
-    `http://127.0.0.1:8000/presence/${id}`
+    api(`/presence/${id}`)
   );
 
   return response.data;
@@ -60,7 +61,7 @@ export default function Friends() {
     try {
 
       const response = await axios.get(
-        `http://127.0.0.1:8000/friends/list/${user.id}`
+        api(`/friends/list/${user.id}`)
       );
 
       setFriends(
@@ -78,7 +79,7 @@ export default function Friends() {
   const acceptRequest = async (id) => {
 
     await axios.post(
-      "http://127.0.0.1:8000/friends/accept",
+      api("/friends/accept"),
       {
         request_id: id
       }
@@ -94,7 +95,7 @@ export default function Friends() {
     try {
 
       const response = await axios.get(
-        `http://127.0.0.1:8000/users/search/${search}`
+        api(`/users/search/${search}`)
       );
 
       setResults(
@@ -114,7 +115,7 @@ export default function Friends() {
     try {
 
       await axios.post(
-        "http://127.0.0.1:8000/friends/request",
+        api("/friends/request"),
         {
           sender_id: user.id,
           receiver_id: receiverId

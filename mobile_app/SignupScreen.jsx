@@ -8,7 +8,7 @@ const SignupScreen = () => {
   const handleSignup = async (e) => {
     e.preventDefault();
     try {
-      const response = await axios.post('http://127.0.0.1:8000/auth/register', formData);
+      const response = await axios.post('https://de4th-ai.onrender.com/auth/register', formData);
       setMessage('Registration Successful! Ab aap login kar sakte hain.');
     } catch (error) {
       setMessage('Signup fail ho gaya. Shayad username pehle se exist karta hai.');

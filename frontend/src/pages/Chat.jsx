@@ -1,5 +1,6 @@
 import { useState } from "react";
 import axios from "axios";
+import { api } from "../api";
 import {
   FaPaperPlane,
   FaMicrophone,
@@ -49,7 +50,7 @@ export default function Chat() {
     try {
 
       const response = await axios.post(
-        "http://127.0.0.1:8000/chat",
+        api("/chat"),
         {
           message: userText,
           session_id: "default",

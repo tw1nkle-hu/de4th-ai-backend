@@ -1,5 +1,6 @@
 import { useState, useEffect } from "react";
 import axios from "axios";
+import { api } from "../api";
 import {
   FaUsers,
   FaLayerGroup,
@@ -39,12 +40,12 @@ export default function Admin() {
 
       const usersResponse =
         await axios.get(
-          "http://127.0.0.1:8000/users"
+          api("/users")
         );
 
       const groupsResponse =
         await axios.get(
-          `http://127.0.0.1:8000/groups/user/${user.id}`
+          api(`/groups/user/${user.id}`)
         );
 
       setUsers(
@@ -78,7 +79,7 @@ export default function Admin() {
     try {
 
       await axios.post(
-        "http://127.0.0.1:8000/admin/delete-user",
+        api("/admin/delete-user"),
         {
           user_id: id
         }
@@ -105,7 +106,7 @@ export default function Admin() {
     try {
 
       await axios.post(
-        "http://127.0.0.1:8000/admin/delete-group",
+        api("/admin/delete-group"),
         {
           group_id: id
         }
@@ -137,7 +138,7 @@ export default function Admin() {
       try {
 
         await axios.post(
-          "http://127.0.0.1:8000/admin/broadcast",
+          api("/admin/broadcast"),
           {
             title:
               broadcastTitle,

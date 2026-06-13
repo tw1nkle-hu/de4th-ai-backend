@@ -1,6 +1,7 @@
 import { useState, useEffect, useRef } from "react";
 import axios from "axios";
 import { FaBell } from "react-icons/fa";
+import { api, ws } from "../api";
 
 export default function Notifications() {
 
@@ -18,8 +19,8 @@ export default function Notifications() {
     loadNotifications();
 
     // WebSocket for Real-time Push
-    const ws = new WebSocket(`ws://127.0.0.1:8000/ws/${user.id}`);
-    wsRef.current = ws;
+    const socket = new WebSocket(ws(`/ws/${user.id}`));
+    wsRef.current = socket;
 
     ws.onmessage = (event) => {
       const data = JSON.parse(event.data);
@@ -42,7 +43,7 @@ export default function Notifications() {
     try {
 
       const response = await axios.get(
-        `http://127.0.0.1:8000/notifications/${user.id}`
+        api(`/notifications/${user.id}`)
       );
 
       setNotifications(
@@ -60,7 +61,7 @@ export default function Notifications() {
   const markRead = async (id) => {
 
     await axios.post(
-      `http://127.0.0.1:8000/notifications/read/${id}`
+      api(`/notifications/read/${id}`)
     );
 
     loadNotifications();

@@ -7,6 +7,7 @@ import {
   FaUserPlus,
   FaUsers
 } from "react-icons/fa";
+import { api, ws } from "../api";
 
 export default function GroupChat() {
 
@@ -39,7 +40,7 @@ export default function GroupChat() {
     try {
 
       const response = await axios.get(
-        `http://127.0.0.1:8000/groups/messages/${groupId}`
+        api(`/groups/messages/${groupId}`)
       );
 
       setMessages(
@@ -63,7 +64,7 @@ export default function GroupChat() {
     try {
 
       const response = await axios.get(
-        `http://127.0.0.1:8000/groups/members/${groupId}`
+        api(`/groups/members/${groupId}`)
       );
 
       setMembers(
@@ -87,8 +88,8 @@ export default function GroupChat() {
     loadMessages();
     loadMembers();
 
-    const ws = new WebSocket(
-      `ws://127.0.0.1:8000/ws/group/${groupId}`
+    const socket = new WebSocket(
+      ws(`/ws/group/${groupId}`)
     );
 
     socketRef.current = ws;
@@ -153,7 +154,7 @@ export default function GroupChat() {
 
         const response =
           await axios.post(
-            "http://127.0.0.1:8000/groups/echo",
+            api("/groups/echo"),
             {
               group_id: Number(groupId),
               user_id: user.id,
@@ -183,7 +184,7 @@ export default function GroupChat() {
       }
 
       await axios.post(
-        "http://127.0.0.1:8000/groups/send",
+        api("/groups/send"),
         {
           group_id: Number(groupId),
           sender_id: user.id,
@@ -214,7 +215,7 @@ export default function GroupChat() {
     try {
 
       await axios.post(
-        "http://127.0.0.1:8000/groups/add-member",
+        api("/groups/add-member"),
         {
           group_id: Number(groupId),
           user_id: Number(memberId)

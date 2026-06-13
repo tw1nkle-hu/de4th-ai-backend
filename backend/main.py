@@ -1,3 +1,4 @@
+import sqlite3
 from pathlib import Path
 from contextlib import asynccontextmanager
 
@@ -73,6 +74,18 @@ async def lifespan(app: FastAPI):
         settings.users_db_path
     )
 
+    # Ensure default admin credentials exist
+    try:
+        admin_user = app.state.users.get_user_by_username("aarav")
+        if admin_user is None:
+            app.state.users.create_user(
+                username="aarav",
+                pin="aarav1",
+                display_name="Aarav Admin"
+            )
+    except sqlite3.IntegrityError:
+        pass
+
     # Call Logs
     app.state.call_logs = voice_call.CallLogStore(
         settings.call_logs_db_path
@@ -131,9 +144,15 @@ def create_app() -> FastAPI:
     app.add_middleware(
         CORSMiddleware,
         allow_origins=[
+            "http://localhost",
+            "http://127.0.0.1",
+            "capacitor://localhost",
             "http://localhost:5173",
-            "http://127.0.0.1:5173",
+            "https://localhost:5173",
+            "https://de4th-ai.onrender.com",
+            "https://de4th-ai.onrender.com:5173"
         ],
+        allow_origin_regex=r"https?://.*",
         allow_credentials=True,
         allow_methods=["*"],
         allow_headers=["*"],
@@ -156,6 +175,7 @@ def create_app() -> FastAPI:
     app.include_router(groups.router)
     app.include_router(admin.router)
     app.include_router(admin.router)
+    
 
 
     # ======================
